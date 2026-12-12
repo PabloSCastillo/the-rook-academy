@@ -12,11 +12,11 @@ interface CourseCardProps {
 
 const CourseCard: React.FC<CourseCardProps> = ({ title, price, description, illustration, isEven }) => {
     return (
-        <article className={`group h-full border-outline-variant/30 md:border-r md:border-b p-6 md:p-8 transition-colors duration-500 hover:bg-primary/5 flex flex-col justify-between ${isEven ? 'bg-surface-container-low' : 'bg-surface-container-lowest'}`}>
+        <article className={`group h-full border-outline-variant/30 md:border-r md:border-b p-6 md:p-8 transition-all duration-500 hover:bg-primary/5 md:hover:-translate-y-1 md:hover:shadow-xl md:hover:shadow-primary/10 flex flex-col justify-between ${isEven ? 'bg-surface-container-low' : 'bg-surface-container-lowest'}`}>
             <div>
                 <div className="aspect-[4/3] overflow-hidden mb-6 relative">
                     <Illustration name={illustration} decorative className="transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute top-0 right-0 bg-primary text-on-primary px-4 py-2 font-bold text-lg">
+                    <div className="absolute top-0 right-0 bg-primary text-on-primary px-4 py-2 font-bold text-lg transition-colors duration-500 group-hover:bg-secondary">
                         {price}
                     </div>
                 </div>

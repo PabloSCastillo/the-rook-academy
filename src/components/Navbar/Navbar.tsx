@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import AnnouncementBar from '../AnnouncementBar';
 
 const links = [
     { name: 'Inicio', path: '/' },
@@ -40,6 +41,16 @@ const Navbar = () => {
         <header
             className={`fixed top-0 z-50 w-full backdrop-blur-md transition-shadow duration-300 ${isOpen ? 'bg-surface' : 'bg-surface/95'} ${isScrolled || isOpen ? 'shadow-[0_1px_0_0_var(--color-outline-variant)]' : ''}`}
         >
+            {/* Barra de promociones: se esconde al bajar para dejar más lugar al contenido */}
+            <div
+                inert={isScrolled}
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${isScrolled ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}
+            >
+                <div className="overflow-hidden">
+                    <AnnouncementBar />
+                </div>
+            </div>
+
             <nav aria-label="Principal" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-20 md:px-8">
                 <Link to="/" className="flex items-center gap-2" aria-label="The Rook English, ir al inicio">
                     <img src="/logo-nav.webp" alt="" width={38} height={40} className="h-9 w-auto md:h-10" />

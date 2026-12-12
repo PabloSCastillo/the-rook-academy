@@ -205,6 +205,11 @@ Cada página debe tener **un objetivo principal y un CTA principal**.
 - **Captura de leads**: formularios cortos (nombre, WhatsApp, objetivo), lead magnets (test de nivel, guía gratuita).
 - CTAs repetidos a lo largo de páginas largas y botón flotante de WhatsApp siempre visible.
 
+## Barra de promociones
+
+- Las promociones de la barra superior (marquee) se editan en [src/data/promotions.ts](src/data/promotions.ts). Solo promociones reales y vigentes.
+- La barra mide 40 px y forma parte del header fijo: si cambia su alto, ajustar el espacio superior de las páginas (`pt-26 md:pt-30` y el hero del inicio).
+
 ## Páginas sugeridas del sitio
 
 1. **Inicio** — hero, cursos destacados, modalidades, beneficios, testimonios, FAQ, CTA final.

@@ -1,16 +1,22 @@
 import React from 'react';
 import Illustration from '../../components/illustrations/Illustration';
 import PageHeader from '../../components/PageHeader';
+import Seo from '../../components/Seo';
+import { delay } from '../../utils/animation';
 
 const Blog: React.FC = () => {
     return (
         <div className="bg-surface text-on-surface">
-            <main className="pt-16 md:pt-20">
+            <main className="pt-26 md:pt-30">
+                <Seo
+                    title="Blog para aprender inglés"
+                    description="Artículos y videos para mejorar tu inglés: gramática, pronunciación, inglés para negocios y consejos para rendir exámenes internacionales."
+                />
                 <PageHeader title="Blog" subtitle="Artículos y videos para mejorar tu inglés" />
                 {/* Hero Section - Ajustado px-8 y max-w para match con Home */}
                 <section className="px-6 md:px-8 py-12 md:py-20 bg-surface flex items-center justify-center">
                     <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                        <div className="text-center lg:text-left">
+                        <div className="text-center lg:text-left" data-reveal>
                             <p className="text-eyebrow text-secondary mb-3">El horizonte intelectual</p>
                             <h2 className="text-h1 text-primary mb-5">
                                 Pensamiento crítico en inglés
@@ -19,7 +25,7 @@ const Blog: React.FC = () => {
                                 Explorá nuestra selección de artículos y lecciones en video diseñadas específicamente para el profesional moderno que busca maestría lingüística y cultural.
                             </p>
                         </div>
-                        <div className="relative flex justify-center items-center">
+                        <div className="relative flex justify-center items-center" data-reveal="scale" style={delay(150)}>
                             <div className="absolute -inset-4 bg-primary/5 transform -rotate-3"></div>
                             <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] max-w-md overflow-hidden border-8 md:border-[12px] border-white shadow-xl">
                                 <Illustration name="article" decorative />
@@ -31,7 +37,7 @@ const Blog: React.FC = () => {
                 {/* Video Education Section - Ajustado padding y responsividad */}
                 <section className="bg-surface-container-low py-16 md:py-24 px-6 md:px-8">
                     <div className="max-w-7xl mx-auto">
-                        <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-10 md:mb-16 gap-4 text-center md:text-left">
+                        <div data-reveal className="flex flex-col md:flex-row justify-between items-center md:items-end mb-10 md:mb-16 gap-4 text-center md:text-left">
                             <div>
                                 <h2 className="text-h2 text-primary mb-2">Lecciones magistrales</h2>
                                 <p className="text-on-surface-variant">Video-cápsulas de aprendizaje inmersivo</p>
@@ -43,7 +49,7 @@ const Blog: React.FC = () => {
 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                             {/* Featured Video */}
-                            <div className="lg:col-span-8 group relative bg-white overflow-hidden shadow-sm border border-outline-variant/20">
+                            <div data-reveal style={delay(100)} className="lg:col-span-8 group relative bg-white overflow-hidden shadow-sm transition-all duration-500 md:hover:-translate-y-1 md:hover:shadow-xl border border-outline-variant/20">
                                 <div className="aspect-video relative overflow-hidden">
                                     <Illustration name="video" decorative className="transition-transform duration-500 group-hover:scale-105" />
                                 </div>
@@ -64,7 +70,7 @@ const Blog: React.FC = () => {
                                     { title: "El arte del subjuntivo", cat: "Gramática de élite", border: "border-primary" },
                                     { title: "Networking en Oxford", cat: "Cultura académica", border: "border-outline" }
                                 ].map((video, idx) => (
-                                    <div key={idx} className={`bg-white p-6 group cursor-pointer border-l-4 ${video.border} shadow-sm transition-shadow`}>
+                                    <div key={idx} data-reveal style={delay(200 + idx * 120)} className={`bg-white p-6 group cursor-pointer border-l-4 ${video.border} shadow-sm transition-all duration-300 md:hover:translate-x-2 md:hover:shadow-md`}>
                                         <span className="text-eyebrow block mb-2 text-on-surface-variant">{video.cat}</span>
                                         <h3 className="text-h3 text-primary">{video.title}</h3>
                                     </div>
@@ -76,13 +82,13 @@ const Blog: React.FC = () => {
 
                 {/* Articles Grid - Consistencia con Services Section de Home */}
                 <section className="py-16 md:py-24 px-6 md:px-8 max-w-7xl mx-auto">
-                    <div className="text-center mb-12 md:mb-20">
+                    <div className="text-center mb-12 md:mb-20" data-reveal>
                         <h2 className="text-h2 text-primary">Perspectivas literarias</h2>
-                        <div className="w-20 h-1 bg-primary mx-auto mt-6"></div>
+                        <div className="w-20 h-1 bg-primary mx-auto mt-6" data-reveal="line" style={delay(150)}></div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
-                        {[10, 11, 12].map((imgNum) => (
-                            <article key={imgNum} className="flex flex-col group">
+                        {[10, 11, 12].map((imgNum, index) => (
+                            <article key={imgNum} data-reveal style={delay(index * 120)} className="flex flex-col group">
                                 <div className="aspect-[4/3] md:aspect-[4/5] bg-surface-container overflow-hidden mb-6 border border-outline-variant/10">
                                     <Illustration name="article" decorative className="transition-transform duration-700 group-hover:scale-105" />
                                 </div>
@@ -99,7 +105,7 @@ const Blog: React.FC = () => {
 
                 {/* Newsletter - Ajustado para que no desborde en móvil */}
                 <section className="px-4 md:px-8 py-16 md:py-24">
-                    <div className="max-w-5xl mx-auto bg-primary text-white p-8 md:p-16 relative overflow-hidden">
+                    <div data-reveal="scale" className="max-w-5xl mx-auto bg-primary text-white p-8 md:p-16 relative overflow-hidden">
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                             <div className="text-center lg:text-left">
                                 <h2 className="text-h2 mb-3">Suscribite al newsletter</h2>

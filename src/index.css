@@ -192,3 +192,117 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* =========================================================
+   Animaciones
+   ---------------------------------------------------------
+   - animate-enter: entrada al cargar (usar --delay para escalonar).
+   - data-reveal: aparece al entrar en pantalla al hacer scroll
+     (lo activa useScrollReveal en App.tsx). Variantes:
+       data-reveal            → sube y aparece
+       data-reveal="fade"     → solo aparece
+       data-reveal="scale"    → crece levemente
+       data-reveal="line"     → línea que se dibuja de centro a lados
+     Escalonar con style={{ '--delay': '120ms' }}.
+   - Con "reducir movimiento" activado en el sistema, todo se muestra sin animación.
+   ========================================================= */
+@theme {
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-enter: enter-up 0.9s var(--ease-out-soft) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-reverse: drift 22s ease-in-out infinite alternate-reverse;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-marquee: marquee var(--marquee-duration, 36s) linear infinite;
+
+  @keyframes enter-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-48px, 36px) scale(1.12); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes reveal-scale {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes reveal-line {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* Escalonado de animate-enter */
+.animate-enter {
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Degradado de marca que se repite sin cortes (lo usa BrandGradientLine) */
+@utility bg-brand-gradient-loop {
+  background-image: linear-gradient(90deg, #7b123d, #d01c37, #fe6018, #feb526, #fe6018, #d01c37, #7b123d);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+}
+
+/* Los elementos SVG animados giran/escalan sobre su propio centro */
+svg .svg-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.is-visible) {
+    opacity: 0;
+  }
+  [data-reveal='line']:not(.is-visible) {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  [data-reveal].is-visible {
+    animation: reveal-up 0.8s var(--ease-out-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  [data-reveal='fade'].is-visible {
+    animation-name: reveal-fade;
+  }
+  [data-reveal='scale'].is-visible {
+    animation-name: reveal-scale;
+  }
+  [data-reveal='line'].is-visible {
+    animation-name: reveal-line;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

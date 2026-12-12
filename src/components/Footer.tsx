@@ -1,11 +1,12 @@
 import { ChevronRight } from 'lucide-react';
+import { delay } from '../utils/animation';
 const Footer = () => {
     return (
         <footer className="bg-surface border-t border-outline-variant/20">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 px-6 md:px-8 py-14 md:py-20 max-w-7xl mx-auto">
 
                 {/* Columna 1: Branding y Descripción */}
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-6" data-reveal>
                     <div className="flex items-center gap-2 text-primary">
                         <img alt="" width={30} height={32} className="h-8 w-auto" src="/logo-nav.webp" loading="lazy" />
                         <span className="font-headline font-extrabold text-primary text-lg tracking-tight">
@@ -20,7 +21,7 @@ const Footer = () => {
                 </div>
 
                 {/* Columna 2: Enlaces Rápidos (Recursos) */}
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-8" data-reveal style={delay(120)}>
                     <h2 className="text-eyebrow text-primary">
                         Recursos Académicos
                     </h2>
@@ -29,7 +30,7 @@ const Footer = () => {
                             <li key={link}>
                                 <a
                                     href={`#${link.toLowerCase()}`}
-                                    className="text-on-surface-variant hover:text-secondary transition-all font-body text-sm font-medium"
+                                    className="inline-block text-on-surface-variant hover:text-secondary hover:translate-x-1 transition-all duration-300 text-sm font-medium"
                                 >
                                     {link}
                                 </a>
@@ -39,7 +40,7 @@ const Footer = () => {
                 </div>
 
                 {/* Columna 3: Newsletter */}
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-8" data-reveal style={delay(240)}>
                     <h2 className="text-eyebrow text-primary">
                         Boletín Académico
                     </h2>

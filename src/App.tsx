@@ -1,25 +1,36 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home/Home';
-import Courses from './pages/Courses/Courses';
-import Blog from './pages/Blog/Blog';
-import Contact from './pages/Contact/Contact';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import RouteEffects from './components/RouteEffects';
+
+// El inicio se carga con el resto del sitio (es la página de entrada más común).
+// Las demás páginas se descargan recién cuando alguien las visita.
+const Courses = lazy(() => import('./pages/Courses/Courses'));
+const Blog = lazy(() => import('./pages/Blog/Blog'));
+const Contact = lazy(() => import('./pages/Contact/Contact'));
+
+/** Lo que se ve durante el instante en que se descarga una página. */
+const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
 function App() {
   return (
     <Router>
       <div className="bg-surface text-on-surface font-body">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/cursos" element={<Courses />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/contacto" element={<Contact />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cursos" element={<Courses />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/contacto" element={<Contact />} />
+          </Routes>
+        </Suspense>
         <Footer />
         <WhatsAppButton />
+        <RouteEffects />
       </div>
     </Router>
   );

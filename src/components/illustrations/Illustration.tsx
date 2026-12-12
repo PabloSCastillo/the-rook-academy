@@ -18,11 +18,15 @@ const Conversation = () => (
         <circle cx="340" cy="50" r="70" className="fill-primary/10" />
         <circle cx="40" cy="270" r="60" className="fill-secondary-container/15" />
         {/* Globo inglés */}
-        <path d="M60 70h170a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16H110l-30 26v-26H60a16 16 0 0 1-16-16V86a16 16 0 0 1 16-16z" className="fill-primary" />
-        <text x="145" y="128" textAnchor="middle" className="fill-on-primary font-headline text-[34px] font-extrabold">Hello!</text>
-        {/* Globo español */}
-        <path d="M170 150h170a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16h-20v26l-30-26H170a16 16 0 0 1-16-16v-60a16 16 0 0 1 16-16z" className="fill-secondary-container" />
-        <text x="255" y="208" textAnchor="middle" className="fill-on-secondary-container font-headline text-[34px] font-extrabold">¡Hola!</text>
+        <g className="svg-anim animate-float">
+            <path d="M60 70h170a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16H110l-30 26v-26H60a16 16 0 0 1-16-16V86a16 16 0 0 1 16-16z" className="fill-primary" />
+            <text x="145" y="128" textAnchor="middle" className="fill-on-primary font-headline text-[34px] font-extrabold">Hello!</text>
+        </g>
+        {/* Globo español (flota a otro ritmo) */}
+        <g className="svg-anim animate-float-slow [animation-delay:-3s]">
+            <path d="M170 150h170a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16h-20v26l-30-26H170a16 16 0 0 1-16-16v-60a16 16 0 0 1 16-16z" className="fill-secondary-container" />
+            <text x="255" y="208" textAnchor="middle" className="fill-on-secondary-container font-headline text-[34px] font-extrabold">¡Hola!</text>
+        </g>
         <circle cx="310" cy="100" r="6" className="fill-highlight" />
         <circle cx="330" cy="120" r="4" className="fill-tertiary" />
     </>
@@ -55,9 +59,11 @@ const Exam = () => (
         <rect x="110" y="155" width="120" height="8" className="fill-outline-variant" />
         <text x="110" y="215" className="fill-primary font-headline text-[24px] font-extrabold">B2 → C1</text>
         {/* Sello */}
-        <polygon points="285,195 270,250 290,238 305,255 310,200" className="fill-tertiary" />
-        <circle cx="295" cy="190" r="34" className="fill-secondary-container" />
-        <polyline points="280,190 292,202 312,178" fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" className="stroke-surface-container-lowest" />
+        <g className="svg-anim animate-float-slow">
+            <polygon points="285,195 270,250 290,238 305,255 310,200" className="fill-tertiary" />
+            <circle cx="295" cy="190" r="34" className="fill-secondary-container" />
+            <polyline points="280,190 292,202 312,178" fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" className="stroke-surface-container-lowest" />
+        </g>
     </>
 );
 
@@ -66,6 +72,7 @@ const Video = () => (
         <rect width="400" height="300" className="fill-surface-inverse" />
         <circle cx="350" cy="40" r="90" className="fill-primary/40" />
         <circle cx="40" cy="280" r="70" className="fill-secondary-container/20" />
+        <circle cx="200" cy="135" r="44" className="svg-anim fill-secondary-container animate-pulse-ring" />
         <circle cx="200" cy="135" r="44" className="fill-secondary-container" />
         <polygon points="188,113 188,157 224,135" className="fill-surface-container-lowest" />
         <rect x="50" y="240" width="300" height="6" className="fill-on-surface-inverse/20" />
