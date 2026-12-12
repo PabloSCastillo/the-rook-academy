@@ -1,29 +1,27 @@
-
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home/Home';
 import Courses from './pages/Courses/Courses';
 import Blog from './pages/Blog/Blog';
-import './pages/Home/Home';
-import Navbar from './components/Navbar/Navbar';
 import Contact from './pages/Contact/Contact';
+import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer';
-// Importa otros componentes de página aquí, ej:
-// import Cursos from './pages/Cursos'; 
+import WhatsAppButton from './components/WhatsAppButton';
 
 function App() {
   return (
-    <><Router>
-      <div className="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+    <Router>
+      <div className="bg-surface text-on-surface font-body">
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-          {<Route path="/cursos" element={<Courses />} />}
-          {<Route path="/blog" element={<Blog />} />}
-          {<Route path="/contacto" element={<Contact />} />}
+          <Route path="/cursos" element={<Courses />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/contacto" element={<Contact />} />
         </Routes>
-        {/* El Footer también puede ser global aquí */}
+        <Footer />
+        <WhatsAppButton />
       </div>
-    </Router><Footer /></>
+    </Router>
   );
 }
 

@@ -1,38 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  /* Colores principales de The Rook Academy */
-  --color-primary: #005a5a;
-  --color-primary-container: #267373;
-  --color-secondary: #944921;
-  --color-secondary-container: #fe9e6e;
+/* =========================================================
+   The Rook English — Sistema de colores
+   Basado en public/logo-principal.png:
+     · Base de la torre  → teal / turquesa  (marca principal)
+     · Centro            → naranja / ámbar  (energía, CTA)
+     · Almenas           → carmesí / ciruela (acento puntual)
+   Los pares "color / on-color" cumplen contraste WCAG AA.
+   ========================================================= */
+@theme {
+  /* ---------- Paleta de marca (valores crudos del logo) ---------- */
+  --color-brand-teal-900: #013a44;
+  --color-brand-teal-700: #014b58;
+  --color-brand-teal-600: #025f6f; /* base de la torre */
+  --color-brand-teal-500: #017586;
+  --color-brand-teal-400: #0db9b7; /* turquesa brillante */
+  --color-brand-teal-300: #4ddbc2; /* menta */
+  --color-brand-teal-100: #c9f5ee;
+  --color-brand-teal-50: #ecfbf8;
 
-  /* Colores de superficie y fondo */
-  --color-surface: #fcf9f8;
+  --color-brand-orange-700: #9a3412;
+  --color-brand-orange-600: #c2410c;
+  --color-brand-orange-500: #fe6018; /* naranja central */
+  --color-brand-orange-400: #fe8a19;
+  --color-brand-orange-100: #ffe0cc;
+  --color-brand-orange-50: #fff3eb;
+
+  --color-brand-amber-400: #feb526; /* reflejo dorado */
+  --color-brand-amber-100: #fff0c7;
+
+  --color-brand-red-700: #b0182f;
+  --color-brand-red-500: #d01c37; /* carmesí */
+  --color-brand-red-400: #ea3321;
+  --color-brand-plum-800: #7b123d; /* sombra ciruela */
+
+  /* ---------- Roles semánticos (usar estos en los componentes) ---------- */
+  /* Primario: teal → navegación, títulos, botones secundarios, links */
+  --color-primary: #025f6f; /* blanco encima: 7.3:1 */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #017586;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #c9f5ee;
+  --color-on-primary-fixed: #002a31;
+  --color-on-primary-fixed-variant: #014b58;
+
+  /* Secundario: naranja → CTA principal ("Reservá tu clase gratis") */
+  --color-secondary: #c2410c; /* blanco encima: 5.2:1 */
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fe6018; /* naranja vivo del logo: usar con texto oscuro */
+  --color-on-secondary-container: #1b1c1c; /* 5.6:1 */
+  --color-secondary-fixed: #ffe0cc;
+  --color-on-secondary-fixed: #7a2a05;
+
+  /* Terciario: carmesí → badges, ofertas, "cupos limitados" */
+  --color-tertiary: #b0182f; /* blanco encima: 7.0:1 */
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffdadd;
+  --color-on-tertiary-container: #5c0a18;
+
+  /* Destacado: ámbar → estrellas de reseñas, etiquetas "Más elegido" */
+  --color-highlight: #feb526;
+  --color-on-highlight: #1b1c1c;
+
+  /* Superficies (blanco cálido, como el fondo del logo) */
   --color-background: #fcf9f8;
-  --color-on-surface: #1b1c1c;
-  --color-on-surface-variant: #3f4948;
-
-  /* Variantes de énfasis */
-  --color-primary-fixed: #a7efef;
-  --color-on-primary-fixed-variant: #004f50;
+  --color-surface: #fcf9f8;
+  --color-surface-container-lowest: #ffffff;
   --color-surface-container-low: #f6f3f2;
-  --color-outline-variant: #bec9c8;
+  --color-surface-container: #f0edec;
+  --color-surface-container-high: #eae7e6;
+  --color-surface-container-highest: #e4e2e1;
+  --color-surface-inverse: #013a44; /* footer / secciones oscuras */
+  --color-on-surface-inverse: #ecfbf8;
+
+  /* Texto y bordes */
+  --color-on-surface: #1b1c1c; /* 16:1 */
+  --color-on-surface-variant: #4a5557; /* 7.3:1 */
+  --color-outline: #6f7a7b; /* 4.2:1, bordes de inputs */
+  --color-outline-variant: #bec9c8; /* divisores decorativos */
+
+  /* Terceros */
+  --color-whatsapp: #25d366; /* verde oficial, solo para el botón de WhatsApp */
+
+  /* Estados */
+  --color-success: #0f7a5c;
+  --color-error: #b0182f;
+  --color-on-error: #ffffff;
 
   /* Tipografías */
-  --font-headline: "Manrope", sans-serif;
-  --font-body: "Manrope", sans-serif;
-  
+  /* Manrope alojada en el sitio (@fontsource-variable/manrope, importada en main.tsx) */
+  --font-headline: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-label: "Manrope Variable", "Manrope", system-ui, sans-serif;
 }
-body::-webkit-scrollbar {
-  display: none;
+
+/* Degradados de marca (recrean el logo) */
+@utility bg-brand-gradient {
+  background: linear-gradient(90deg, #7b123d 0%, #d01c37 20%, #fe6018 55%, #feb526 100%);
 }
-/* Soporte para iconos */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+@utility bg-primary-gradient {
+  background: linear-gradient(135deg, #014b58 0%, #017586 55%, #0db9b7 100%);
+}
+@utility text-brand-gradient {
+  background: linear-gradient(90deg, #d01c37, #fe6018, #feb526);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* El degradado sutil del fondo */
-.hero-gradient {
+@utility hero-gradient {
   background: linear-gradient(135deg, #fcf9f8 0%, #f6f3f2 100%);
+}
+
+/* =========================================================
+   Estilos base globales (únicos para todo el sitio).
+   Las fuentes se cargan una sola vez en index.html.
+   ========================================================= */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-fixed);
+    color: var(--color-on-primary-fixed);
+  }
+}
+
+/* =========================================================
+   Escala tipográfica (usar SIEMPRE estas clases para textos)
+   ---------------------------------------------------------
+   text-display  → título principal del inicio (uno por sitio)
+   text-h1       → título de cada página interna
+   text-h2       → título de sección
+   text-h3       → título de tarjeta o bloque
+   text-lead     → párrafo introductorio debajo de un título
+   text-eyebrow  → etiqueta chica sobre un título ("NUESTRO EQUIPO")
+   El color y los márgenes se agregan aparte en cada lugar.
+   ========================================================= */
+@utility text-display {
+  font-family: var(--font-headline);
+  font-size: clamp(2.25rem, 1.6rem + 3.2vw, 4rem); /* 36 → 64 px */
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility text-h1 {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 1.6rem + 2vw, 3rem); /* 32 → 48 px */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 1.45rem + 1.5vw, 2.5rem); /* 28 → 40 px */
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-family: var(--font-headline);
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); /* 18 → 22 px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* 17 → 20 px */
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@utility text-eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.75rem; /* 12 px */
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
