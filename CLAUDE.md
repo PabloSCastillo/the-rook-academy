@@ -208,6 +208,7 @@ Cada página debe tener **un objetivo principal y un CTA principal**.
 ## Barra de promociones
 
 - Las promociones de la barra superior (marquee) se editan en [src/data/promotions.ts](src/data/promotions.ts). Solo promociones reales y vigentes.
+- La barra es **solo texto**, sin links ni etiquetas: una frase corta por promo.
 - La barra mide 40 px y forma parte del header fijo: si cambia su alto, ajustar el espacio superior de las páginas (`pt-26 md:pt-30` y el hero del inicio).
 
 ## Páginas sugeridas del sitio

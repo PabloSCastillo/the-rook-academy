@@ -39,7 +39,7 @@ const Navbar = () => {
 
     return (
         <header
-            className={`fixed top-0 z-50 w-full backdrop-blur-md transition-shadow duration-300 ${isOpen ? 'bg-surface' : 'bg-surface/95'} ${isScrolled || isOpen ? 'shadow-[0_1px_0_0_var(--color-outline-variant)]' : ''}`}
+            className={`fixed top-0 z-50 w-full bg-surface transition-shadow duration-300 ${isScrolled || isOpen ? 'shadow-[0_1px_0_0_var(--color-outline-variant)]' : ''}`}
         >
             {/* Barra de promociones: se esconde al bajar para dejar más lugar al contenido */}
             <div
