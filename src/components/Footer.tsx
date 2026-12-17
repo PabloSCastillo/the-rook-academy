@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { delay } from '../utils/animation';
+import SocialLinks from './SocialLinks';
 const Footer = () => {
     return (
         <footer className="bg-surface border-t border-outline-variant/20">
@@ -15,6 +16,7 @@ const Footer = () => {
                     <p className="text-on-surface-variant text-base md:text-lg leading-relaxed">
                         Liderando la formación lingüística de élite con un enfoque en el rigor académico y la excelencia profesional.
                     </p>
+                    <SocialLinks />
                     <p className="text-xs text-on-surface-variant">
                         © 2026 The Rook English. Todos los derechos reservados.
                     </p>

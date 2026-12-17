@@ -1,16 +1,13 @@
-import { ArrowRight, Clock, GraduationCap, Mail, Quote } from 'lucide-react';
+import { AtSign, Clock, GraduationCap, Mail, Quote } from 'lucide-react';
+import ContactForm from '../../components/ContactForm';
 import PageHeader from '../../components/PageHeader';
 import Seo from '../../components/Seo';
+import SocialLinks from '../../components/SocialLinks';
 import { contact, whatsappLink } from '../../data/contact';
 import { delay } from '../../utils/animation';
 import React from 'react';
 
 const Contact: React.FC = () => {
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Lógica de envío de formulario aquí
-    };
-
     return (
         <div className="bg-surface text-on-surface">
             <main className="pt-26 md:pt-30">
@@ -30,55 +27,7 @@ const Contact: React.FC = () => {
                                 <h2 className="text-h2 text-primary">Escribinos</h2>
                                 <div className="h-1 w-20 bg-secondary"></div>
                             </div>
-                            <form className="space-y-6" onSubmit={handleSubmit}>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="flex flex-col gap-2">
-                                        <label htmlFor="contacto-nombre" className="text-sm font-semibold text-on-surface-variant">Nombre completo</label>
-                                        <input
-                                            id="contacto-nombre"
-                                            autoComplete="name"
-                                            className="bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-primary transition-all p-4 text-on-surface"
-                                            placeholder="Ej. Juan Pérez"
-                                            type="text"
-                                        />
-                                    </div>
-                                    <div className="flex flex-col gap-2">
-                                        <label htmlFor="contacto-email" className="text-sm font-semibold text-on-surface-variant">Correo electrónico</label>
-                                        <input
-                                            id="contacto-email"
-                                            autoComplete="email"
-                                            className="bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-primary transition-all p-4 text-on-surface"
-                                            placeholder="juanperez@ejemplo.com"
-                                            type="email"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="contacto-asunto" className="text-sm font-semibold text-on-surface-variant">Asunto</label>
-                                    <input
-                                        id="contacto-asunto"
-                                        className="bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-primary transition-all p-4 text-on-surface"
-                                        placeholder="¿En qué te podemos ayudar?"
-                                        type="text"
-                                    />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="contacto-mensaje" className="text-sm font-semibold text-on-surface-variant">Mensaje</label>
-                                    <textarea
-                                        id="contacto-mensaje"
-                                        className="bg-surface-container-highest border-none focus:ring-0 focus:border-b-2 focus:border-primary transition-all p-4 text-on-surface resize-none"
-                                        placeholder="Contanos qué estás buscando..."
-                                        rows={6}
-                                    ></textarea>
-                                </div>
-                                <button
-                                    className="w-full md:w-auto bg-secondary text-on-secondary px-10 py-4 font-bold transition-all duration-300 hover:bg-brand-orange-700 hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-3 group/send"
-                                    type="submit"
-                                >
-                                    Enviar mensaje
-                                    <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 group-hover/send:translate-x-1" />
-                                </button>
-                            </form>
+                            <ContactForm />
                         </div>
 
                         {/* Right: Administrative Details */}
@@ -111,6 +60,16 @@ const Contact: React.FC = () => {
                                                 {contact.whatsappDisplay}
                                             </a>
                                         </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex gap-4 md:gap-6 items-start">
+                                    <div className="flex-shrink-0 bg-surface-container-low p-4 text-primary">
+                                        <AtSign aria-hidden="true" strokeWidth={1.75} className="h-7 w-7" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-h3 text-primary mb-1">Seguinos en redes</h3>
+                                        <SocialLinks variant="list" />
                                     </div>
                                 </div>
                             </div>

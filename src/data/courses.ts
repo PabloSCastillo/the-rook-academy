@@ -1,6 +1,6 @@
 /**
  * Catálogo de cursos de The Rook English.
- * Fuente: "Informe Nuestros Cursos The Rook v2.0" (PDF).
+ * Textos confirmados por The Rook English (dic. 2026).
  * Los precios no se publican: se envían por WhatsApp.
  */
 
@@ -111,7 +111,7 @@ export const courses: Course[] = [
         schedule: '2 clases por semana de 1:30 h, en días y horarios predeterminados',
         duration: '5 meses',
         groupSize: 'De 3 a 6 alumnos',
-        start: 'Comienzan en marzo', // TODO: confirmar fecha exacta de inicio (el informe PDF decía febrero)
+        start: 'Comienzan en marzo', // TODO: confirmar fecha exacta de inicio
         ctaLabel: 'Te contamos cómo es',
         ctaHint: 'Consultanos para recibir toda la información',
         note: 'No somos centro examinador: te preparamos para rendir en un centro oficial.',

@@ -19,7 +19,7 @@ export interface Promotion {
     parts: PromotionPart[];
 }
 
-// Novedades tomadas del informe de cursos (dic. 2026). Ordenadas por lo que arranca antes.
+// Novedades de los cursos vigentes (dic. 2026).
 // TODO: sumar descuentos o promociones reales cuando estén definidos.
 export const promotions: Promotion[] = [
     { id: 'premium', parts: [{ text: 'Clases Premium', strong: true }, { text: ' a tu medida' }] },
