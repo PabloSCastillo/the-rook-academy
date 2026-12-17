@@ -1,0 +1,6 @@
+# Permite que todos los buscadores indexen el sitio.
+User-agent: *
+Allow: /
+
+# TODO: cuando haya dominio propio, agregar la ubicación del sitemap:
+# Sitemap: https://TU-DOMINIO/sitemap.xml

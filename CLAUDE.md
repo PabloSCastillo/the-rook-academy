@@ -14,7 +14,7 @@ Cada decisión debe responder a tres preguntas: **¿está bien construido? ¿se 
 
 - **Empresa**: The Rook English.
 - **Modalidad**: 100% online. No tiene sede física: no mostrar direcciones, mapas ni ubicaciones.
-- **Teléfono / WhatsApp**: +54 9 3573 45-1882 (link: `https://wa.me/5493573451882`).
+- **Teléfono / WhatsApp**: +54 9 3513 20-8903 (link: `https://wa.me/5493513208903`).
 - **Qué vende**: servicios online para aprender inglés.
 - **Mercado**: Argentina (público hispanohablante, español rioplatense).
 - **Objetivo del sitio**: mostrar **todos los cursos, modalidades y servicios**, generar confianza y convertir visitas en consultas, inscripciones o clases de prueba.
@@ -204,6 +204,12 @@ Cada página debe tener **un objetivo principal y un CTA principal**.
 - **Comparador de modalidades/planes**: tabla clara con precio, cuotas y qué incluye; destacar el plan recomendado.
 - **Captura de leads**: formularios cortos (nombre, WhatsApp, objetivo), lead magnets (test de nivel, guía gratuita).
 - CTAs repetidos a lo largo de páginas largas y botón flotante de WhatsApp siempre visible.
+
+## Barra de promociones
+
+- Las promociones de la barra superior (marquee) se editan en [src/data/promotions.ts](src/data/promotions.ts). Solo promociones reales y vigentes.
+- La barra es **solo texto**, sin links ni etiquetas: una frase corta por promo, en MAYÚSCULAS (única excepción a la regla de mayúsculas) y con la parte clave en negrita, separadas por puntos naranjas.
+- La barra mide 40 px y forma parte del header fijo: si cambia su alto, ajustar el espacio superior de las páginas (`pt-26 md:pt-30` y el hero del inicio).
 
 ## Páginas sugeridas del sitio
 

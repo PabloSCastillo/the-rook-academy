@@ -6,7 +6,7 @@ interface TeacherCardProps {
 
 /** Silueta que ocupa el lugar de la foto hasta que el profesor la envíe. */
 const PhotoPlaceholder = () => (
-    <div className="relative h-full w-full bg-primary-fixed">
+    <div className="relative h-full w-full bg-primary-fixed transition-transform duration-700 group-hover:scale-105">
         <svg viewBox="0 0 400 500" aria-hidden="true" className="block h-full w-full">
             <circle cx="200" cy="190" r="80" className="fill-primary/25" />
             <path d="M60 500c0-90 63-150 140-150s140 60 140 150z" className="fill-primary/25" />
@@ -23,8 +23,8 @@ const TeacherCard = ({ teacher }: TeacherCardProps) => {
     const { name, role, bio, specialties, photo } = teacher;
 
     return (
-        <article className="flex h-full flex-col bg-surface-container-lowest border border-outline-variant/30">
-            <div className="aspect-[4/5] overflow-hidden">
+        <article className="group flex h-full flex-col bg-surface-container-lowest border border-outline-variant/30 transition-all duration-500 md:hover:-translate-y-2 md:hover:shadow-2xl md:hover:shadow-primary/15">
+            <div className="relative aspect-[4/5] overflow-hidden">
                 {photo ? (
                     <img
                         src={photo}
@@ -33,11 +33,12 @@ const TeacherCard = ({ teacher }: TeacherCardProps) => {
                         height={1000}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                 ) : (
                     <PhotoPlaceholder />
                 )}
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-gradient transition-transform duration-500 group-hover:scale-x-100"></div>
             </div>
             <div className="flex flex-1 flex-col p-5 md:p-6">
                 <h3 className="text-h3 text-on-surface">{name}</h3>
