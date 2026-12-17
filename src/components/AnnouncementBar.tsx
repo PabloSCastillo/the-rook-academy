@@ -8,9 +8,13 @@ const SECONDS_PER_ITEM = 9;
 const PromoList = ({ copy }: { copy: 'original' | 'duplicate' }) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy === 'duplicate' || undefined}>
         {promotions.map((promo) => (
-            <li key={promo.id} className="flex items-center whitespace-nowrap text-base font-medium text-primary md:text-[17px]">
-                {promo.text}
-                <span aria-hidden="true" className="mx-8 h-1 w-1 shrink-0 rounded-full bg-secondary/60 md:mx-12"></span>
+            <li key={promo.id} className="flex items-center whitespace-nowrap text-sm font-medium uppercase tracking-wide text-on-surface md:text-base">
+                <span>
+                    {promo.parts.map((part, index) =>
+                        part.strong ? <strong key={index} className="font-bold">{part.text}</strong> : <span key={index}>{part.text}</span>,
+                    )}
+                </span>
+                <span aria-hidden="true" className="mx-6 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary md:mx-8"></span>
             </li>
         ))}
     </ul>
@@ -26,7 +30,7 @@ const AnnouncementBar = () => {
     const style = { '--marquee-duration': `${promotions.length * SECONDS_PER_ITEM}s` } as CSSProperties;
 
     return (
-        <section aria-label="Promociones y novedades" className="relative h-10 overflow-hidden border-b border-outline-variant/30 bg-surface">
+        <section aria-label="Promociones y novedades" className="relative h-10 overflow-hidden bg-surface">
             <div
                 style={style}
                 className="flex h-full w-max items-center animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none"

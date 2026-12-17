@@ -2,20 +2,28 @@
  * Promociones y novedades que se muestran en la barra superior (marquee).
  * Para agregar, quitar o cambiar una promo, editar esta lista: la barra se adapta sola.
  *
- * Cada promo es una sola frase corta y concreta (idealmente menos de 60 caracteres).
+ * Cada promo es una sola frase corta y concreta (idealmente menos de 60 caracteres),
+ * dividida en tramos para destacar en negrita lo importante. Se muestra en mayúsculas.
  * La barra es solo texto: no lleva links.
  *
  * Usar solo promociones reales y vigentes: una urgencia falsa resta confianza.
  */
-export interface Promotion {
-    id: string;
+/** Tramo de texto de una promo. Los tramos con strong: true se destacan en negrita. */
+export interface PromotionPart {
     text: string;
+    strong?: boolean;
 }
 
-// TODO: reemplazar por las promociones reales del momento (descuentos, fechas de inicio, cursos nuevos).
+export interface Promotion {
+    id: string;
+    parts: PromotionPart[];
+}
+
+// Novedades tomadas del informe de cursos (dic. 2026). Ordenadas por lo que arranca antes.
+// TODO: sumar descuentos o promociones reales cuando estén definidos.
 export const promotions: Promotion[] = [
-    { id: 'clase-gratis', text: 'Clase de prueba gratis para conocer nuestra metodología' },
-    { id: 'test-nivel', text: 'Test de nivel gratuito en 15 minutos' },
-    { id: 'examenes', text: 'Preparación para IELTS, TOEFL y Cambridge' },
-    { id: 'online', text: 'Clases en vivo 100% online desde cualquier lugar de Argentina' },
+    { id: 'premium', parts: [{ text: 'Clases Premium', strong: true }, { text: ' a tu medida' }] },
+    { id: 'clubes-verano', parts: [{ text: 'Summer Stories & Speaking Workshop', strong: true }] },
+    { id: 'ielts', parts: [{ text: 'Preparación para el ' }, { text: 'examen internacional IELTS', strong: true }] },
+    { id: 'groups', parts: [{ text: 'Small Groups', strong: true }, { text: ': grupos de 3 a 6 alumnos' }] },
 ];

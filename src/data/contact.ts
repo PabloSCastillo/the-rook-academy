@@ -1,7 +1,7 @@
 /** Datos de contacto de The Rook English (única fuente de verdad). */
 export const contact = {
-    whatsappNumber: '5493573451882', // formato internacional, sin "+" ni espacios
-    whatsappDisplay: '+54 9 3573 45-1882',
+    whatsappNumber: '5493513208903', // formato internacional, sin "+" ni espacios
+    whatsappDisplay: '+54 9 3513 20-8903',
     email: 'admissions@rookacademy.com', // TODO: reemplazar por el email definitivo
 };
 
