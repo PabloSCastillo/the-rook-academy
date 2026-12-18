@@ -39,7 +39,7 @@ export const courseFamilies: CourseFamily[] = [
     {
         id: 'a-tu-medida',
         name: 'A tu medida',
-        description: 'Clases personalizadas que se adaptan a tus objetivos y a tu agenda. Empezás cuando quieras, todo el año.',
+        description: 'Clases que se adaptan a tus objetivos y a tu agenda. Empezás cuando quieras, todo el año.',
     },
     {
         id: 'con-calendario',
@@ -105,8 +105,8 @@ export const courses: Course[] = [
         name: 'IELTS',
         family: 'con-calendario',
         tagline: 'Llegá seguro al examen y lográ tu objetivo',
-        description: 'Grupos reducidos y un plan de 5 meses pensado exclusivamente para que rindas el IELTS con confianza.', // TODO: confirmar versión (Academic o General Training) y si incluye simulacros
-        audience: 'Para quienes necesitan el IELTS para estudiar, trabajar o emigrar.',
+        description: 'Grupos reducidos y un plan de 5 meses pensado exclusivamente para que rindas IELTS con confianza.', // TODO: confirmar versión (Academic o General Training) y si incluye simulacros
+        audience: 'Para quienes necesitan rendir IELTS para estudiar, trabajar o emigrar.',
         modality: 'grupal',
         schedule: '2 clases por semana de 1:30 h, en días y horarios predeterminados',
         duration: '5 meses',
@@ -134,7 +134,7 @@ export const courses: Course[] = [
         name: 'Speaking Workshop / Speaking Lab',
         family: 'clubes',
         tagline: 'Perdele el miedo a hablar',
-        description: 'Charlamos en inglés sobre temas actuales y esos clásicos que nunca pasan de moda.',
+        description: 'Charlamos en inglés sobre temas actuales y de esos clásicos que nunca pasan de moda.',
         audience: 'Para quienes quieren perderle el miedo a hablar y sumar práctica.',
         modality: 'grupal',
         schedule: '1 encuentro por semana de 1:30 h', // TODO: confirmar duración del encuentro
