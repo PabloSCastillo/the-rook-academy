@@ -3,10 +3,11 @@
  * Para sumar un profesor nuevo, agregar un objeto a la lista: la sección se adapta sola.
  *
  * Foto que hay que pedirle a cada profesor:
- *  - Retrato vertical de frente o 3/4, de la cintura o el pecho para arriba.
+ *  - Retrato de frente o 3/4, de los hombros para arriba, con la cara centrada
+ *    (se muestra recortada en un círculo).
  *  - Fondo liso y claro, buena luz natural, sin filtros.
- *  - Mínimo 800×1000 px (proporción 4:5).
- * Guardarla optimizada (WebP, < 150 KB) en public/teachers/nombre-apellido.webp
+ *  - Cuadrada, mínimo 600×600 px (proporción 1:1).
+ * Guardarla optimizada (WebP, < 60 KB) en public/teachers/nombre-apellido.webp
  * y poner la ruta en `photo`. Mientras `photo` no esté, se muestra un espacio reservado.
  *
  * Presentación (`bio`): 2 o 3 oraciones, máximo ~300 caracteres, en primera o tercera persona.

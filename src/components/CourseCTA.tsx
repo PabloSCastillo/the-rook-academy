@@ -12,7 +12,7 @@ const CourseCTA = () => {
                         ¿No sabés qué programa es el ideal para vos?
                     </h2>
                     <p className="text-lead text-on-surface-variant mb-8 md:mb-10">
-                        Contanos tu objetivo con el inglés, tu nivel aproximado y qué días te quedan cómodos. Te recomendamos el curso ideal y te pasamos los valores.
+                        Contanos para qué querés aprender inglés, hacé nuestra nivelación y compartinos qué días y horarios tenés disponibles. Te ayudamos a encontrar la propuesta que mejor se adapta a tus objetivos y te compartimos toda la información que necesitás.
                     </p>
                     <a
                         href={whatsappLink('¡Hola! Quiero que me ayuden a elegir el curso ideal para mí.')}

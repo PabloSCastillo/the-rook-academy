@@ -15,14 +15,14 @@ const Contact: React.FC = () => {
                     title="Contacto"
                     description="Escribinos por WhatsApp o completá el formulario: te ayudamos a elegir tu curso de inglés online y a reservar tu clase de prueba gratis."
                 />
-                <PageHeader title="Contacto" subtitle="Escribinos y te respondemos a la brevedad" />
+                <PageHeader title="Contacto" subtitle="¿Tenés alguna consulta? Escribinos y nos ponemos en contacto con vos" />
 
                 {/* Main Content Grid */}
                 <section className="max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-24">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-start">
 
                         {/* Left: Contact Form */}
-                        <div className="space-y-10" data-reveal>
+                        <div id="formulario" className="scroll-mt-32 space-y-10" data-reveal>
                             <div className="space-y-4">
                                 <h2 className="text-h2 text-primary">Escribinos</h2>
                                 <div className="h-1 w-20 bg-secondary"></div>
@@ -96,7 +96,7 @@ const Contact: React.FC = () => {
                 <section className="bg-white py-16 md:py-32 flex flex-col items-center text-center px-6">
                     <Quote aria-hidden="true" data-reveal="scale" className="h-10 w-10 text-secondary mb-6" />
                     <blockquote data-reveal style={delay(100)} className="max-w-3xl text-xl md:text-3xl text-on-surface leading-snug mb-6">
-                        "La excelencia no es un acto, sino un hábito que se cultiva a través de la comunicación precisa y el rigor intelectual."
+                        "Cada palabra cuenta. Cada conversación suma. Cada paso te acerca a tu objetivo."
                     </blockquote>
                     <cite data-reveal="fade" style={delay(300)} className="text-eyebrow text-primary not-italic">— El Método Rook</cite>
                 </section>

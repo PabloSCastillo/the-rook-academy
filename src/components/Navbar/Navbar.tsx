@@ -5,7 +5,8 @@ import AnnouncementBar from '../AnnouncementBar';
 const links = [
     { name: 'Inicio', path: '/' },
     { name: 'Cursos', path: '/cursos' },
-    { name: 'Blog', path: '/blog' },
+    // Blog desactivado por ahora: descomentar cuando haya artículos para publicar.
+    // { name: 'Blog', path: '/blog' },
     { name: 'Contacto', path: '/contacto' },
 ];
 

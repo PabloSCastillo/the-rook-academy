@@ -2,7 +2,8 @@ import { ArrowRight, CalendarDays, MessagesSquare, UserRound, type LucideIcon } 
 import { Link } from 'react-router-dom';
 import BrandImage from '../../components/BrandImage';
 import BrandGradientLine from '../../components/BrandGradientLine';
-import TeachersSection from '../../components/teachers/TeachersSection';
+// Profesores ocultos hasta tener sus datos y fotos: descomentar este import y <TeachersSection /> más abajo.
+// import TeachersSection from '../../components/teachers/TeachersSection';
 import { delay } from '../../utils/animation';
 import { courseFamilies, courses, type CourseFamilyId } from '../../data/courses';
 
@@ -30,16 +31,16 @@ const Home = () => {
                             Que el inglés no sea <span className="text-highlight">tu límite</span>
                         </h1>
                         <p className="text-lead text-white/90 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 animate-enter" style={delay(150)}>
-                            Transformamos tu potencial profesional con una metodología de élite, diseñada para arquitectos del lenguaje que buscan la excelencia global.
+                            Hablá con más confianza. Comunicate con claridad. Llevá tu inglés al próximo nivel con una metodología que combina práctica, estrategia y acompañamiento.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-enter" style={delay(300)}>
-                            <button className="group/cta inline-flex items-center justify-center gap-2 bg-secondary text-on-secondary px-8 py-4 font-bold shadow-lg transition-all duration-300 hover:bg-brand-orange-700 hover:-translate-y-0.5 hover:shadow-xl">
-                                Reservá tu clase gratis
-                                <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1" />
-                            </button>
-                            <button className="border-2 border-white text-white px-8 py-4 font-bold transition-all duration-300 hover:bg-white hover:text-primary hover:-translate-y-0.5">
+                            <Link
+                                to="/cursos"
+                                className="group/cta inline-flex items-center justify-center gap-2 bg-secondary px-8 py-4 font-bold text-on-secondary shadow-lg transition-all duration-300 hover:bg-brand-orange-700 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:hover:-translate-y-0.5"
+                            >
                                 Ver cursos
-                            </button>
+                                <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                            </Link>
                         </div>
                     </div>
 
@@ -90,7 +91,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <TeachersSection />
+            {/* <TeachersSection /> */}
         </div>
     );
 };
