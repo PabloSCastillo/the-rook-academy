@@ -111,13 +111,13 @@ const courses = [
     bg: `radial-gradient(circle at 80% 30%, ${C.teal700}, ${C.teal900} 70%)`, text: C.white, accent: C.amber400, pillBg: C.amber400, pillText: C.ink, brand: C.white },
   { id: 'in-company', family: 'A tu medida', name: 'In Company', tagline: 'Inglés diseñado para los desafíos de tu equipo', fact: 'Elegí días y horarios',
     bg: `linear-gradient(135deg, ${C.teal500}, ${C.teal600} 60%, ${C.teal700})`, text: C.white, accent: C.amber400, pillBg: C.orange500, pillText: C.ink, brand: C.white },
-  { id: 'groups', family: 'Programas', name: 'Small Groups', tagline: 'Avanzá de nivel cada 3 meses', fact: 'Comienzan en marzo · 3 a 6 alumnos',
+  { id: 'groups', family: 'Programas', name: 'Small Groups', tagline: 'Completá una etapa cada 3 meses', fact: 'Comienzan en marzo · 3 a 6 alumnos',
     bg: `linear-gradient(135deg, ${C.orange50}, ${C.orange100})`, text: C.ink, accent: C.orange600, pillBg: C.teal600, pillText: C.white, brand: C.teal600 },
   { id: 'ielts', family: 'Programas', name: 'IELTS', tagline: 'Llegá seguro al examen y lográ tu objetivo', fact: 'Comienzan en marzo · 5 meses',
     bg: `linear-gradient(135deg, ${C.teal50}, ${C.teal100})`, text: C.teal900, accent: C.red700, pillBg: C.red700, pillText: C.white, brand: C.teal600 },
-  { id: 'summer-stories', family: 'Workshops / Labs', name: 'Summer Stories', tagline: 'Este verano leemos en inglés', fact: 'Comienza la primera semana de cada mes',
+  { id: 'summer-stories', family: 'Clubs', name: 'Reading Club', tagline: 'Historias que despiertan conversaciones', fact: 'Comienza la primera semana de cada mes',
     bg: `linear-gradient(135deg, ${C.orange400}, ${C.orange500} 55%, ${C.orange600})`, text: C.ink, accent: C.ink, pillBg: C.teal900, pillText: C.white, brand: C.ink },
-  { id: 'speaking-club', family: 'Workshops / Labs', name: 'Speaking Workshop / Speaking Lab', tagline: 'Perdele el miedo a hablar', fact: 'Comienza la primera semana de cada mes',
+  { id: 'speaking-club', family: 'Clubs', name: 'Speaking Club', tagline: 'Perdele el miedo a hablar', fact: 'Comienza la primera semana de cada mes',
     bg: `linear-gradient(135deg, ${C.red500}, ${C.red700} 55%, ${C.plum800})`, text: C.white, accent: C.amber400, pillBg: C.white, pillText: C.red700, brand: C.white },
 ];
 

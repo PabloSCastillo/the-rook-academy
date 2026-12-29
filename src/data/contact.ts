@@ -2,7 +2,7 @@
 export const contact = {
     whatsappNumber: '5493513208903', // formato internacional, sin "+" ni espacios
     whatsappDisplay: '+54 9 3513 20-8903',
-    email: 'admissions@rookacademy.com', // TODO: reemplazar por el email definitivo
+    email: 'therookenglishlab@gmail.com',
 };
 
 /** Arma el link de WhatsApp con un mensaje ya escrito. */

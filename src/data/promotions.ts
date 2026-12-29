@@ -23,7 +23,7 @@ export interface Promotion {
 // TODO: sumar descuentos o promociones reales cuando estén definidos.
 export const promotions: Promotion[] = [
     { id: 'premium', parts: [{ text: 'Clases Premium', strong: true }, { text: ' a tu medida' }] },
-    { id: 'clubes-verano', parts: [{ text: 'Summer Stories & Speaking Workshop', strong: true }] },
+    { id: 'clubes-verano', parts: [{ text: 'Reading Club & Speaking Club', strong: true }] },
     { id: 'ielts', parts: [{ text: 'Preparación para el ' }, { text: 'examen internacional IELTS', strong: true }] },
     { id: 'groups', parts: [{ text: 'Small Groups', strong: true }, { text: ': grupos de 3 a 6 alumnos' }] },
 ];

@@ -9,7 +9,8 @@ import RouteEffects from './components/RouteEffects';
 // El inicio se carga con el resto del sitio (es la página de entrada más común).
 // Las demás páginas se descargan recién cuando alguien las visita.
 const Courses = lazy(() => import('./pages/Courses/Courses'));
-const Blog = lazy(() => import('./pages/Blog/Blog'));
+// Blog desactivado por ahora: descomentar junto con su ruta y el link del menú (Navbar).
+// const Blog = lazy(() => import('./pages/Blog/Blog'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 
 /** Lo que se ve durante el instante en que se descarga una página. */
@@ -24,7 +25,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/cursos" element={<Courses />} />
-            <Route path="/blog" element={<Blog />} />
+            {/* <Route path="/blog" element={<Blog />} /> */}
             <Route path="/contacto" element={<Contact />} />
           </Routes>
         </Suspense>
